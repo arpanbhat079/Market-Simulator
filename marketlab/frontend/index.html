@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MarketLab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div><span class="eyebrow">MARKET SIMULATOR</span><h1>marketlab</h1></div>
+      <span id="status" class="status idle">Ready</span>
+    </header>
+
+    <section class="panel controls">
+      <form id="config-form">
+        <label>Agents<input name="agent_count" type="number" min="1" max="200" value="20" required></label>
+        <label>Ticks<input name="tick_count" type="number" min="1" max="2000" value="200" required></label>
+        <label>Volatility<input name="volatility" type="number" min="0.001" max="5" step="0.01" value="0.15" required></label>
+        <label>Seed<input name="seed" type="number" min="0" value="42" required></label>
+        <fieldset>
+          <legend>Agent mix</legend>
+          <label>Market makers<input name="market_maker" type="number" min="0" max="100" value="40"></label>
+          <label>Momentum<input name="momentum" type="number" min="0" max="100" value="30"></label>
+          <label>Noise<input name="noise" type="number" min="0" max="100" value="30"></label>
+        </fieldset>
+        <button id="run" type="submit">Run simulation <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-title"><div><span>LIVE MARKET</span><h2>Price & spread</h2></div><div class="legend"><i></i> Price <i></i> Spread</div></div>
+      <canvas id="chart" aria-label="Live price and spread chart"></canvas>
+      <div id="empty" class="empty">Configure a run to watch the market form.</div>
+      <div class="metrics">
+        <div><span>LAST PRICE</span><strong id="last-price">—</strong></div>
+        <div><span>SPREAD</span><strong id="spread">—</strong></div>
+        <div><span>VOLUME</span><strong id="volume">0</strong></div>
+      </div>
+    </section>
+
+    <section id="results" class="panel results hidden">
+      <div class="panel-title"><div><span>RUN COMPLETE</span><h2>Results</h2></div></div>
+      <div id="summary" class="summary"></div>
+      <h3>Agent mark-to-market P&amp;L</h3>
+      <div class="table-wrap"><table><thead><tr><th>Agent</th><th>Position</th><th>P&amp;L</th></tr></thead><tbody id="pnl"></tbody></table></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

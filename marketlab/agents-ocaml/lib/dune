@@ -1,0 +1,3 @@
+(library
+ (name marketlab_agents)
+ (libraries yojson))

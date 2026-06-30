@@ -1,0 +1,8 @@
+.venv/
+.python-packages/
+__pycache__/
+.pytest_cache/
+*.pyc
+engine-cpp/build/
+engine-cpp/build-direct/
+agents-ocaml/_build/
